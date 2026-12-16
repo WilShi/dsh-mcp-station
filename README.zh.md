@@ -14,6 +14,11 @@ MCP Station 是 DeepSeek Harness（DSH）的 MCP 管理插件。它解决三个�
 2. **市场太慢**：官方插件市场的索引走 jsDelivr，国内经常 15-25 秒甚至超时。MCP Station 的目录随插件打包，离线可用，不依赖任何远程索引。
 3. **装完不知道好不好**：每一项都能「测试连接」，列出工具数量、延迟和错误原因；Playwright 预设会自动检测本机 Chrome 并补上 --browser chrome。
 
+## 0.3.0 新增
+
+- **支持 DSH 0.3.0-rc.2**（同时保持 0.2.2-rc.5 兼容）：新增 `engines.dsh: ">=0.2.1-rc.5 <0.4.0-0"`，0.3 下无需豁免即可通过兼容门禁。在隔离的 0.3.0-rc.2 web profile 实测：bundle 在 `pluginManager/listPlugins` 中 active；带登录 cookie 的 `/mcp-station/api/servers` 返回 200（无 cookie 401，符合 0.3 默认鉴权）；两条受管 `@deepseek-ai/dsh-mcp-client` 行 active；应用商店 / 已安装 / 设置 UI 正常渲染，console 无错误。
+- **受管 MCP 客户端版本**：两条 patch 行使用 `@deepseek-ai/dsh-mcp-client`。DSH 0.3.0-rc.2 请搭配 `0.3.0-rc.2`（`0.2.2-rc.5` 会被 0.3 兼容门禁判为不兼容并禁用该行）；行配置其余字段不变。
+
 ## 0.2.1 修复
 
 - 从官方 MCP 注册表安装条目时，按注册表原始 name 查找预设。
@@ -92,6 +97,7 @@ MCP Station 是 DeepSeek Harness（DSH）的 MCP 管理插件。它解决三个�
 
 ## 更新日志
 
+- **0.3.0**：适配 DSH 0.3.0-rc.2（`engines.dsh` 声明、0.3 隔离环境实测）；保持 0.2.2-rc.5 兼容；补充受管 mcp-client 版本搭配说明。
 - **0.2.1**：修复从官方注册表安装条目时按注册表原名查找失败的问题。
 - **0.2.0**：市场源聚合与搜索、MCP 官方注册表、26 个精选预设、自定义市场源、显示语言选择、版本号修复。
 
@@ -101,7 +107,8 @@ MCP Station 是 DeepSeek Harness（DSH）的 MCP 管理插件。它解决三个�
 
 ## 兼容性
 
-- DSH 0.2.x（web / desktop profile）。
+- DSH 0.2.2-rc.5 与 0.3.0-rc.2（web / desktop profile）。本包声明 `engines.dsh: ">=0.2.1-rc.5 <0.4.0-0"`。
+- 受管 `@deepseek-ai/dsh-mcp-client` 行：DSH 0.2.2-rc.5 搭 0.2.2-rc.5，DSH 0.3.0-rc.2 搭 0.3.0-rc.2。0.3 下如果 profile 里还残留 0.2.2 副本，会被判不兼容并禁用该行。
 - Node.js 22.19+ 或 24+。
 - macOS / Windows / Linux；Chrome 检测覆盖常见安装路径。
 
