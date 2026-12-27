@@ -14,6 +14,12 @@ MCP Station solves three concrete problems for DSH users:
 2. **Slow markets**: the default market index goes through jsDelivr and often takes 15-25s or times out in mainland China. The MCP Station catalog is bundled with the plugin and works offline.
 3. **Did it actually work?**: every entry can be tested (initialize + tools/list) with tool count, latency and error details. The Playwright preset detects local Chrome and adds --browser chrome for you.
 
+## What's new in 0.4.0
+
+- **DSH 0.4.0-rc.1 support**: the package declares `engines.dsh: ">=0.2.1-rc.5 <0.5.0-0"`, so 0.4 accepts the bundle without an exemption. In an isolated 0.4.0-rc.1 web profile (`desktop040`), `pluginManager/listPlugins` reports all three rows enabled and active: `dsh-mcp-station`, `mcp-station-playwright` and `mcp-station-tavily`; `pluginManager/listVersionExemptions` lists no exemptions; and the startup log has no skip/disable lines for this plugin.
+- **Verified on 0.4**: `/mcp-station/api/{status,catalog,servers,doctor,sources,settings}` return 200 with the session cookie (401 without); the Store / Installed / Settings drawer and the Settings → MCP Station section render with zero console errors; and a live install → test → toggle → update → delete cycle against a local stdio MCP server hot-reloads the managed `@deepseek-ai/dsh-mcp-client` row and keeps it active.
+- **No runtime API changes needed**: 0.4 keeps the `webServer.register` prefix route, the `sidebar.footer.action` and `settings.section` slots, the locale service, and the mcp-client row fields (`serverName`, `transport`, `command`, `args`, `env`, `url`, `headers`). Dev type dependencies now track `0.4.0-rc.1`.
+
 ## What's new in 0.3.0
 
 - **DSH 0.3.0-rc.2 support** (0.2.2-rc.5 is still compatible): the package now declares `engines.dsh: ">=0.2.1-rc.5 <0.4.0-0"`, so 0.3 accepts the bundle without an exemption. On an isolated 0.3.0-rc.2 web profile the bundle is active in `pluginManager/listPlugins`; `/mcp-station/api/servers` returns 200 with the session cookie (401 without, as 0.3 requires); the managed `@deepseek-ai/dsh-mcp-client` rows are active; and the Store / Installed / Settings UI renders with zero console errors.
@@ -78,9 +84,9 @@ Also included: Notion, Slack, Linear, GitLab, Postgres, SQLite, Kubernetes, Sent
 
 ## Compatibility
 
-- DSH 0.2.2-rc.5 and 0.3.0-rc.2 (web / desktop profiles). The bundle declares `engines.dsh: ">=0.2.1-rc.5 <0.4.0-0"`.
-- Managed `@deepseek-ai/dsh-mcp-client` rows: use 0.2.2-rc.5 with DSH 0.2.2-rc.5, or 0.3.0-rc.2 with DSH 0.3.0-rc.2. On 0.3, a leftover 0.2.2 copy in the profile is incompatible and its rows are disabled.
-- Node.js 22.19+ or 24+.
+- DSH 0.4.0-rc.1 (verified) plus 0.3.0-rc.2 and 0.2.2-rc.5 (earlier releases; web / desktop profiles). The bundle declares `engines.dsh: ">=0.2.1-rc.5 <0.5.0-0"`.
+- Managed `@deepseek-ai/dsh-mcp-client` rows: use the same DSH line (0.4.0-rc.1 for DSH 0.4.0-rc.1, 0.3.0-rc.2 for 0.3.0-rc.2, 0.2.2-rc.5 for 0.2.2-rc.5). A leftover copy from another DSH line is rejected by the compatibility gate and its rows are disabled.
+- Node.js 22.19+ or 24+ for this package; DSH 0.4.0-rc.1 itself needs Node 24.22.3+.
 - macOS / Windows / Linux.
 
 ## Development

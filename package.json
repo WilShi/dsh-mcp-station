@@ -1,6 +1,6 @@
 {
   "name": "dsh-mcp-station",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "MCP Station for DeepSeek Harness: a curated MCP app store with one-click install, browser automation presets, health checks and safe management. · DSH MCP 应用商店：精选 MCP 一键安装、浏览器预设、连通性检测与安全管理。",
   "publishConfig": {
     "access": "public"
@@ -37,7 +37,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.4.0-0",
+    "dsh": ">=0.2.1-rc.5 <0.5.0-0",
     "node": "^22.19.0 || ^24.0.0"
   },
   "scripts": {
@@ -57,12 +57,12 @@
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-client-locale": "^0.2.1-rc.5",
-    "@deepseek-ai/dsh-client-ui-renderer": "^0.2.1-rc.5",
-    "@deepseek-ai/dsh-client-ui-settings": "^0.2.1-rc.5",
-    "@deepseek-ai/dsh-client-ui-sidebar": "^0.2.1-rc.5",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.1-rc.5",
-    "@deepseek-ai/dsh-host-webserver": "^0.2.1-rc.5",
+    "@deepseek-ai/dsh-client-locale": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-settings": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-host-webserver": "0.4.0-rc.1",
     "@types/node": "^22.20.1",
     "esbuild": "^0.21.5",
     "react": "^18.3.1",
